@@ -2610,9 +2610,14 @@
         </div>
       </div>
 
-      <div class="flex justify-end space-x-2.5 mt-5 pt-3 border-t border-[#182030]">
-        <button onclick="closeModal('modal-edit-subject')" class="px-3.5 py-1.5 bg-[#141b27] hover:bg-[#1e2738] text-slate-300 rounded text-xs font-tactical border border-[#232f44]">CANCELAR</button>
-        <button onclick="submitEditSubject()" class="px-4 py-1.5 bg-slate-100 hover:bg-white text-slate-950 rounded text-xs font-tactical font-bold shadow">SALVAR AJUSTES</button>
+      <div class="flex items-center justify-between mt-5 pt-3 border-t border-[#182030]">
+        <button type="button" onclick="deleteSubjectFromModal()" class="px-3 py-1.5 bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 rounded text-xs font-tactical border border-rose-800/60 transition" title="Excluir esta disciplina">
+          <i class="fa-solid fa-trash-can mr-1"></i>EXCLUIR
+        </button>
+        <div class="flex space-x-2.5">
+          <button onclick="closeModal('modal-edit-subject')" class="px-3.5 py-1.5 bg-[#141b27] hover:bg-[#1e2738] text-slate-300 rounded text-xs font-tactical border border-[#232f44]">CANCELAR</button>
+          <button onclick="submitEditSubject()" class="px-4 py-1.5 bg-slate-100 hover:bg-white text-slate-950 rounded text-xs font-tactical font-bold shadow">SALVAR AJUSTES</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2664,6 +2669,6 @@
   <div id="toast-container"></div>
 
   <!-- Application Logic -->
-  <script src="/static/js/app.js?v=3.6"></script>
+  <script src="/static/js/app.js?v=3.7"></script>
 </body>
 </html>

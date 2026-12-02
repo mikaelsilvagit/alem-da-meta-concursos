@@ -1,6 +1,7 @@
 """
 Além da Meta Concursos - Templates de Carreiras Policiais e Segurança Pública.
-Usado na criação de novas contas para montar o edital verticalizado inicial conforme o alvo do usuário.
+Todas as disciplinas são cadastradas de forma 100% individualizada para permitir
+organização precisa de horas, peso no edital, ciclo tático, revisões e caderno de erros.
 """
 
 CAREER_TEMPLATES = {
@@ -27,19 +28,59 @@ CAREER_TEMPLATES = {
                 ]
             },
             {
-                "name": "Raciocínio Lógico & Matemática",
+                "name": "Raciocínio Lógico",
                 "category": "Básica",
                 "color": "#eab308",
                 "icon": "fa-brain",
-                "target_hours": 45.0,
-                "weight": 2.5,
+                "target_hours": 35.0,
+                "weight": 2.0,
                 "topics": [
                     "Proposições Lógicas, Conectivos e Tabelas-Verdade",
-                    "Equivalências e Negações Lógicas",
-                    "Razão, Proporção, Regra de Três e Porcentagem",
+                    "Equivalências e Negações Lógicas (Leis de De Morgan)",
+                    "Diagramas Lógicos e Lógica de Argumentação",
+                    "Análise Combinatória e Noções de Probabilidade"
+                ]
+            },
+            {
+                "name": "Matemática",
+                "category": "Básica",
+                "color": "#f59e0b",
+                "icon": "fa-square-root-variable",
+                "target_hours": 35.0,
+                "weight": 2.0,
+                "topics": [
                     "Conjuntos Numéricos e Problemas Aritméticos",
+                    "Razão, Proporção, Regra de Três Simples e Composta",
+                    "Porcentagem e Juros Simples",
                     "Equações de 1º e 2º Grau e Sistemas Lineares",
-                    "Noções de Probabilidade e Análise Combinatória"
+                    "Geometria Plana e Espacial Básica"
+                ]
+            },
+            {
+                "name": "Informática",
+                "category": "Básica",
+                "color": "#6366f1",
+                "icon": "fa-network-wired",
+                "target_hours": 30.0,
+                "weight": 1.5,
+                "topics": [
+                    "Sistema Operacional Windows e Gerenciamento de Arquivos",
+                    "Editores de Texto e Planilhas (Pacote Office / LibreOffice)",
+                    "Redes de Computadores, Internet, Intranet e Navegadores",
+                    "Segurança da Informação, Vírus, Golpes Digitais e Backup"
+                ]
+            },
+            {
+                "name": "Atualidades e Conhecimentos Regionais",
+                "category": "Básica",
+                "color": "#14b8a6",
+                "icon": "fa-earth-americas",
+                "target_hours": 25.0,
+                "weight": 1.5,
+                "topics": [
+                    "História e Formação Política do Estado",
+                    "Geografia Física, Humana e Econômica Regional",
+                    "Atualidades Nacionais e Segurança Pública"
                 ]
             },
             {
@@ -50,69 +91,121 @@ CAREER_TEMPLATES = {
                 "target_hours": 45.0,
                 "weight": 2.5,
                 "topics": [
-                    "Princípios Fundamentais da CF/88",
+                    "Princípios Fundamentais da CF/88 (Arts. 1º a 4º)",
                     "Direitos e Garantias Fundamentais (Art. 5º)",
                     "Remédios Constitucionais (HC, MS, HD, MI, Ação Popular)",
-                    "Segurança Pública (Art. 144 - PM, CBM, PC, PF, PRF)",
-                    "Militares dos Estados e do DF (Art. 42 da CF/88)"
+                    "Militares dos Estados e do DF (Art. 42 da CF/88)",
+                    "Segurança Pública (Art. 144 - PM, CBM, PC, PF, PRF e PP)"
                 ]
             },
             {
-                "name": "Direito Penal & Penal Militar",
+                "name": "Direito Administrativo",
+                "category": "Jurídica",
+                "color": "#06b6d4",
+                "icon": "fa-building-columns",
+                "target_hours": 35.0,
+                "weight": 2.0,
+                "topics": [
+                    "Princípios da Administração Pública (LIMPE e Implícitos)",
+                    "Poderes Administrativos e Poder de Polícia",
+                    "Atos Administrativos (Requisitos, Atributos e Extinção)",
+                    "Agentes Públicos e Responsabilidade Civil do Estado"
+                ]
+            },
+            {
+                "name": "Direito Penal",
                 "category": "Jurídica",
                 "color": "#ef4444",
                 "icon": "fa-handcuffs",
-                "target_hours": 55.0,
-                "weight": 3.0,
+                "target_hours": 45.0,
+                "weight": 2.5,
                 "topics": [
                     "Aplicação da Lei Penal e Teoria do Crime",
                     "Excludentes de Ilicitude (Legítima Defesa e Estrito Cumprimento)",
                     "Crimes contra a Pessoa e contra o Patrimônio",
-                    "Crimes contra a Administração Pública",
-                    "Código Penal Militar: Crime Militar em Tempo de Paz (Art. 9º CPM)",
-                    "Crimes Militares contra a Autoridade, Disciplina e Serviço Militar"
+                    "Crimes contra a Administração Pública"
                 ]
             },
             {
-                "name": "Direito Processual Penal & Militar",
+                "name": "Direito Penal Militar",
+                "category": "Jurídica",
+                "color": "#dc2626",
+                "icon": "fa-shield-halved",
+                "target_hours": 40.0,
+                "weight": 2.5,
+                "topics": [
+                    "Aplicação da Lei Penal Militar e Crime Militar em Tempo de Paz (Art. 9º CPM)",
+                    "Imputabilidade, Concurso de Agentes e Penas Principais/Acessórias no CPM",
+                    "Crimes Militares contra a Autoridade ou Disciplina Militar (Motim, Revolta, Insubordinação)",
+                    "Crimes contra o Serviço Militar e o Dever Militar (Deserção, Abandono de Posto)",
+                    "Crimes contra a Administração Militar"
+                ]
+            },
+            {
+                "name": "Direito Processual Penal",
                 "category": "Jurídica",
                 "color": "#f97316",
                 "icon": "fa-scale-balanced",
-                "target_hours": 45.0,
+                "target_hours": 35.0,
                 "weight": 2.0,
                 "topics": [
-                    "Inquérito Policial e Inquérito Policial Militar (IPM)",
+                    "Inquérito Policial e Termo Circunstanciado",
                     "Prisão em Flagrante, Preventiva e Temporária",
-                    "Provas e Busca e Apreensão",
-                    "Competência da Justiça Militar Estadual"
+                    "Provas, Cadeia de Custódia e Busca e Apreensão"
                 ]
             },
             {
-                "name": "Legislação Extravagante & Direitos Humanos",
+                "name": "Direito Processual Penal Militar",
+                "category": "Jurídica",
+                "color": "#ea580c",
+                "icon": "fa-gavel",
+                "target_hours": 30.0,
+                "weight": 2.0,
+                "topics": [
+                    "Polícia Judiciária Militar e Inquérito Policial Militar (IPM)",
+                    "Prisão em Flagrante, Preventiva e Menagem no CPPM",
+                    "Competência da Justiça Militar Estadual e Conselhos de Justiça"
+                ]
+            },
+            {
+                "name": "Legislação Penal Especial",
                 "category": "Específica",
                 "color": "#8b5cf6",
                 "icon": "fa-gun",
                 "target_hours": 40.0,
                 "weight": 2.0,
                 "topics": [
-                    "Lei de Drogas (Lei 11.343/06) e Estatuto do Desarmamento (Lei 10.826/03)",
+                    "Lei de Drogas (Lei 11.343/06)",
+                    "Estatuto do Desarmamento (Lei 10.826/03)",
                     "Nova Lei de Abuso de Autoridade (Lei 13.869/19)",
-                    "Lei Maria da Penha (Lei 11.340/06) e Lei de Tortura (Lei 9.455/97)",
-                    "Declaração Universal dos Direitos Humanos e Uso Progressivo da Força",
-                    "Estatuto dos Policiais Militares do Estado (Legislação Local)"
+                    "Lei Maria da Penha (Lei 11.340/06)",
+                    "Lei de Tortura (Lei 9.455/97) e Crimes Hediondos (Lei 8.072/90)"
                 ]
             },
             {
-                "name": "Informática & Atualidades",
-                "category": "Básica",
-                "color": "#6366f1",
-                "icon": "fa-network-wired",
+                "name": "Direitos Humanos",
+                "category": "Específica",
+                "color": "#ec4899",
+                "icon": "fa-hand-holding-heart",
                 "target_hours": 30.0,
                 "weight": 1.5,
                 "topics": [
-                    "Windows, Pacote Office / LibreOffice e Navegadores",
-                    "Segurança da Informação, Vírus, Golpes e Backup",
-                    "Geografia, História e Atualidades de Segurança Pública"
+                    "Teoria Geral e Declaração Universal dos Direitos Humanos (DUDH)",
+                    "Pacto de San José da Costa Rica (Convenção Americana)",
+                    "Diretrizes Nacionais sobre Uso Progressivo e Diferenciado da Força"
+                ]
+            },
+            {
+                "name": "Estatuto e Legislação PM",
+                "category": "Específica",
+                "color": "#d97706",
+                "icon": "fa-id-badge",
+                "target_hours": 35.0,
+                "weight": 2.0,
+                "topics": [
+                    "Lei Orgânica Nacional das Polícias Militares (Lei 14.751/2023)",
+                    "Estatuto dos Policiais Militares do Estado (Ingresso, Hierarquia e Deveres)",
+                    "Código de Ética e Regulamento Disciplinar da PM"
                 ]
             }
         ]
@@ -123,7 +216,7 @@ CAREER_TEMPLATES = {
         "countdown_title": "Operação PRF - Dia D",
         "subjects": [
             {
-                "name": "Legislação de Trânsito (CTB + CONTRAN)",
+                "name": "Legislação de Trânsito (CTB)",
                 "category": "Específica",
                 "color": "#f43f5e",
                 "icon": "fa-car-burst",
@@ -153,30 +246,16 @@ CAREER_TEMPLATES = {
                 ]
             },
             {
-                "name": "Raciocínio Lógico-Matemático",
+                "name": "Raciocínio Lógico",
                 "category": "Básica",
                 "color": "#eab308",
                 "icon": "fa-brain",
                 "target_hours": 40.0,
                 "weight": 2.0,
                 "topics": [
-                    "Lógica Proposicional e Argumentação",
-                    "Funções, Porcentagem, Análise Combinatória e Probabilidade",
-                    "Geometria Básica e Grandezas Proporcionais"
-                ]
-            },
-            {
-                "name": "Física Aplicada à Perícia de Acidentes",
-                "category": "Específica",
-                "color": "#06b6d4",
-                "icon": "fa-atom",
-                "target_hours": 40.0,
-                "weight": 2.0,
-                "topics": [
-                    "Cinemática Escalar e Vetorial (MRU e MRUV)",
-                    "Leis de Newton, Atrito e Dinâmica em Curvas",
-                    "Trabalho, Energia Cinética e Conservação de Energia",
-                    "Impulso, Quantidade de Movimento e Colisões"
+                    "Lógica Proposicional, Conectivos e Argumentação",
+                    "Análise Combinatória e Probabilidade",
+                    "Funções, Porcentagem, Taxas de Variação e Geometria Básica"
                 ]
             },
             {
@@ -188,49 +267,114 @@ CAREER_TEMPLATES = {
                 "weight": 2.0,
                 "topics": [
                     "Redes de Computadores, Internet e Computação em Nuvem",
-                    "Segurança da Informação, Malwares e Criptografia",
-                    "Sistemas Operacionais e Ferramentas de Escritório"
+                    "Segurança da Informação, Malwares, Criptografia e ataques",
+                    "Sistemas Operacionais (Windows e Linux) e Conceitos de Dados"
                 ]
             },
             {
-                "name": "Direito Penal & Processual Penal",
+                "name": "Física",
+                "category": "Específica",
+                "color": "#0ea5e9",
+                "icon": "fa-atom",
+                "target_hours": 40.0,
+                "weight": 2.0,
+                "topics": [
+                    "Cinemática Escalar e Vetorial (MRU e MRUV)",
+                    "Leis de Newton, Atrito e Dinâmica em Curvas",
+                    "Trabalho, Energia Cinética e Conservação de Energia",
+                    "Impulso, Quantidade de Movimento e Colisões"
+                ]
+            },
+            {
+                "name": "Direito Constitucional",
+                "category": "Jurídica",
+                "color": "#3b82f6",
+                "icon": "fa-landmark",
+                "target_hours": 40.0,
+                "weight": 2.0,
+                "topics": [
+                    "Princípios Fundamentais e Direitos e Garantias Fundamentais (Art. 5º)",
+                    "Direitos Sociais, Nacionalidade e Direitos Políticos",
+                    "Poder Executivo e Defesa do Estado",
+                    "Segurança Pública (Art. 144 e § 2º - Competências da PRF)"
+                ]
+            },
+            {
+                "name": "Direito Administrativo",
+                "category": "Jurídica",
+                "color": "#06b6d4",
+                "icon": "fa-building-columns",
+                "target_hours": 40.0,
+                "weight": 2.0,
+                "topics": [
+                    "Organização Administrativa e Princípios",
+                    "Poderes Administrativos e Poder de Polícia",
+                    "Atos Administrativos, Responsabilidade Civil e Improbidade",
+                    "Agentes Públicos e Regime Jurídico Único (Lei 8.112/90)"
+                ]
+            },
+            {
+                "name": "Direito Penal",
                 "category": "Jurídica",
                 "color": "#ef4444",
                 "icon": "fa-handcuffs",
-                "target_hours": 50.0,
-                "weight": 2.5,
+                "target_hours": 40.0,
+                "weight": 2.0,
                 "topics": [
-                    "Teoria do Crime e Ilicitude",
-                    "Crimes contra a Pessoa, Patrimônio e Administração Pública",
-                    "Inquérito Policial, Provas e Cadeia de Custódia",
+                    "Aplicação da Lei Penal, Teoria do Crime e Ilicitude",
+                    "Crimes contra a Pessoa e contra o Patrimônio",
+                    "Crimes contra a Dignidade Sexual, Fé Pública e Administração Pública",
+                    "Contrabando e Descaminho"
+                ]
+            },
+            {
+                "name": "Direito Processual Penal",
+                "category": "Jurídica",
+                "color": "#f97316",
+                "icon": "fa-scale-balanced",
+                "target_hours": 40.0,
+                "weight": 2.0,
+                "topics": [
+                    "Ação Penal e Inquérito Policial / Termo Circunstanciado",
+                    "Provas, Cadeia de Custódia e Diligências Investigatórias",
                     "Prisões em Flagrante, Preventiva e Temporária"
                 ]
             },
             {
-                "name": "Direito Constitucional & Administrativo",
-                "category": "Jurídica",
-                "color": "#3b82f6",
-                "icon": "fa-landmark",
-                "target_hours": 45.0,
-                "weight": 2.0,
-                "topics": [
-                    "Direitos Fundamentais (Art. 5º) e Segurança Pública (Art. 144)",
-                    "Poderes Administrativos e Poder de Polícia",
-                    "Atos Administrativos, Responsabilidade Civil e Improbidade",
-                    "Regime Jurídico (Lei 8.112/90)"
-                ]
-            },
-            {
-                "name": "Legislação Especial & Direitos Humanos",
+                "name": "Legislação Penal Especial",
                 "category": "Jurídica",
                 "color": "#8b5cf6",
                 "icon": "fa-gun",
-                "target_hours": 40.0,
+                "target_hours": 35.0,
                 "weight": 2.0,
                 "topics": [
-                    "Lei de Drogas, Desarmamento e Abuso de Autoridade",
-                    "Crimes Ambientais e Contrabando/Descaminho",
-                    "Direitos Humanos na CF/88 e Pacto de San José da Costa Rica"
+                    "Lei de Drogas (11.343/06) e Estatuto do Desarmamento (10.826/03)",
+                    "Abuso de Autoridade (13.869/19) e Lei de Tortura (9.455/97)",
+                    "Crimes Ambientais (9.605/98), Crimes Hediondos e Juizados Especiais (9.099/95)"
+                ]
+            },
+            {
+                "name": "Direitos Humanos",
+                "category": "Específica",
+                "color": "#ec4899",
+                "icon": "fa-hand-holding-heart",
+                "target_hours": 25.0,
+                "weight": 1.5,
+                "topics": [
+                    "Teoria Geral dos Direitos Humanos e Direitos Humanos na CF/88",
+                    "Declaração Universal dos Direitos Humanos e Pacto de San José da Costa Rica"
+                ]
+            },
+            {
+                "name": "Ética e Geopolítica",
+                "category": "Básica",
+                "color": "#14b8a6",
+                "icon": "fa-compass",
+                "target_hours": 25.0,
+                "weight": 1.5,
+                "topics": [
+                    "Ética no Serviço Público e Código de Ética (Decreto 1.171/94)",
+                    "Geopolítica Brasileira, Matriz de Transportes, Fronteiras e Meio Ambiente"
                 ]
             }
         ]
@@ -241,7 +385,7 @@ CAREER_TEMPLATES = {
         "countdown_title": "Operação Polícia Federal - Dia D",
         "subjects": [
             {
-                "name": "Informática & Tecnologia da Informação",
+                "name": "Informática",
                 "category": "Específica",
                 "color": "#6366f1",
                 "icon": "fa-network-wired",
@@ -268,7 +412,7 @@ CAREER_TEMPLATES = {
                     "Fatos Contábeis, Método das Partidas Dobradas e Lançamentos",
                     "Contas Patrimoniais e de Resultado (Plano de Contas)",
                     "Balanço Patrimonial (Ativo, Passivo e PL)",
-                    "Demonstração do Resultado do Exercício (DRE) e DFC",
+                    "Demonstração do Resultado do Exercício (DRE)",
                     "Operações com Mercadorias, Depreciação e Provisões"
                 ]
             },
@@ -287,44 +431,82 @@ CAREER_TEMPLATES = {
                 ]
             },
             {
-                "name": "Estatística & Raciocínio Lógico",
+                "name": "Estatística",
+                "category": "Básica",
+                "color": "#0ea5e9",
+                "icon": "fa-chart-line",
+                "target_hours": 45.0,
+                "weight": 2.5,
+                "topics": [
+                    "Estatística Descritiva (Média, Mediana, Moda, Variância e Desvio Padrão)",
+                    "Probabilidade Condicional, Teorema de Bayes e Variáveis Aleatórias",
+                    "Distribuições de Probabilidade (Binomial, Poisson e Normal)",
+                    "Amostragem, Estimação, Testes de Hipóteses e Regressão Linear"
+                ]
+            },
+            {
+                "name": "Raciocínio Lógico",
                 "category": "Básica",
                 "color": "#eab308",
                 "icon": "fa-brain",
-                "target_hours": 50.0,
-                "weight": 2.5,
-                "topics": [
-                    "Lógica Proposicional, Equivalências e Argumentação",
-                    "Análise Combinatória e Probabilidade Condicional",
-                    "Estatística Descritiva (Média, Mediana, Moda, Variância, Desvio Padrão)",
-                    "Distribuições de Probabilidade (Binomial, Poisson, Normal)",
-                    "Inferência Estatística, Amostragem e Regressão Linear"
-                ]
-            },
-            {
-                "name": "Direito Penal & Processual Penal",
-                "category": "Jurídica",
-                "color": "#ef4444",
-                "icon": "fa-handcuffs",
-                "target_hours": 50.0,
+                "target_hours": 35.0,
                 "weight": 2.0,
                 "topics": [
-                    "Teoria do Crime, Concurso de Pessoas e Crimes contra a Adm. Pública",
-                    "Inquérito Policial, Provas e Cadeia de Custódia",
-                    "Prisão em Flagrante, Preventiva e Temporária"
+                    "Lógica Proposicional, Tabelas-Verdade, Equivalências e Negações",
+                    "Lógica de Argumentação e Lógica de Primeira Ordem",
+                    "Conjuntos e Princípios de Contagem (Análise Combinatória)"
                 ]
             },
             {
-                "name": "Direito Constitucional & Administrativo",
+                "name": "Direito Constitucional",
                 "category": "Jurídica",
                 "color": "#3b82f6",
                 "icon": "fa-landmark",
-                "target_hours": 45.0,
+                "target_hours": 35.0,
                 "weight": 2.0,
                 "topics": [
-                    "Direitos Fundamentais (Art. 5º) e Segurança Pública (Art. 144)",
-                    "Poderes da Administração, Atos Administrativos e Responsabilidade Civil",
-                    "Lei 8.112/90 e Improbidade Administrativa"
+                    "Direitos e Garantias Fundamentais (Art. 5º ao 17)",
+                    "Organização Político-Administrativa e Poder Executivo",
+                    "Defesa do Estado e Segurança Pública (Art. 144, § 1º - Competências da PF)"
+                ]
+            },
+            {
+                "name": "Direito Administrativo",
+                "category": "Jurídica",
+                "color": "#06b6d4",
+                "icon": "fa-building-columns",
+                "target_hours": 35.0,
+                "weight": 2.0,
+                "topics": [
+                    "Organização Administrativa, Poderes da Administração e Poder de Polícia",
+                    "Atos Administrativos, Controle e Responsabilidade Civil do Estado",
+                    "Agentes Públicos (Lei 8.112/90), Improbidade e Licitações"
+                ]
+            },
+            {
+                "name": "Direito Penal",
+                "category": "Jurídica",
+                "color": "#ef4444",
+                "icon": "fa-handcuffs",
+                "target_hours": 35.0,
+                "weight": 2.0,
+                "topics": [
+                    "Aplicação da Lei Penal, Teoria do Crime e Concurso de Pessoas",
+                    "Crimes contra a Pessoa, Patrimônio e Fé Pública",
+                    "Crimes contra a Administração Pública, Contrabando e Descaminho"
+                ]
+            },
+            {
+                "name": "Direito Processual Penal",
+                "category": "Jurídica",
+                "color": "#f97316",
+                "icon": "fa-scale-balanced",
+                "target_hours": 35.0,
+                "weight": 2.0,
+                "topics": [
+                    "Inquérito Policial Federal (Instauração, Prazos e Diligências)",
+                    "Provas, Exame de Corpo de Delito, Busca e Apreensão e Cadeia de Custódia",
+                    "Prisão em Flagrante, Preventiva e Temporária"
                 ]
             },
             {
@@ -335,9 +517,9 @@ CAREER_TEMPLATES = {
                 "target_hours": 40.0,
                 "weight": 2.0,
                 "topics": [
-                    "Lei de Drogas, Estatuto do Desarmamento e Abuso de Autoridade",
-                    "Organizações Criminosas (Lei 12.850/13) e Interceptação Telefônica",
-                    "Lavagem de Capitais (Lei 9.613/98)"
+                    "Lei de Drogas (11.343/06), Estatuto do Desarmamento e Abuso de Autoridade",
+                    "Organizações Criminosas (Lei 12.850/13) e Interceptação Telefônica (Lei 9.296/96)",
+                    "Lavagem de Capitais (Lei 9.613/98), Crimes Ambientais e Estatuto do Estrangeiro/Migração"
                 ]
             }
         ]
@@ -359,6 +541,65 @@ CAREER_TEMPLATES = {
                     "Ortografia, Acentuação e Classes de Palavras",
                     "Sintaxe, Concordância, Regência e Crase",
                     "Pontuação e Redação Oficial"
+                ]
+            },
+            {
+                "name": "Raciocínio Lógico",
+                "category": "Básica",
+                "color": "#eab308",
+                "icon": "fa-brain",
+                "target_hours": 40.0,
+                "weight": 2.0,
+                "topics": [
+                    "Lógica Proposicional: Proposições Simples e Compostas, Conectivos",
+                    "Tabelas-Verdade, Equivalências e Negações Lógicas (De Morgan)",
+                    "Diagramas Lógicos, Conjuntos e Argumentação",
+                    "Análise Combinatória e Probabilidade"
+                ]
+            },
+            {
+                "name": "Informática",
+                "category": "Específica",
+                "color": "#6366f1",
+                "icon": "fa-network-wired",
+                "target_hours": 50.0,
+                "weight": 2.5,
+                "topics": [
+                    "Sistemas Operacionais (Windows e Linux)",
+                    "Redes TCP/IP, Endereçamento, DNS, DHCP e Navegação",
+                    "Segurança da Informação, Criptografia, Malwares e Backup",
+                    "Computação em Nuvem e Rastreabilidade de Crimes Eletrônicos",
+                    "Editores de Texto e Planilhas Eletrônicas"
+                ]
+            },
+            {
+                "name": "Direito Constitucional",
+                "category": "Jurídica",
+                "color": "#3b82f6",
+                "icon": "fa-landmark",
+                "target_hours": 45.0,
+                "weight": 2.5,
+                "topics": [
+                    "Princípios Fundamentais da CF/88",
+                    "Direitos e Garantias Fundamentais (Art. 5º)",
+                    "Remédios Constitucionais (HC, MS, HD, MI e Ação Popular)",
+                    "Segurança Pública na Constituição (Art. 144)",
+                    "Organização do Estado e Poder Executivo"
+                ]
+            },
+            {
+                "name": "Direito Administrativo",
+                "category": "Jurídica",
+                "color": "#06b6d4",
+                "icon": "fa-building-columns",
+                "target_hours": 45.0,
+                "weight": 2.5,
+                "topics": [
+                    "Princípios da Administração Pública (LIMPE e Proporcionalidade)",
+                    "Poderes Administrativos e Poder de Polícia",
+                    "Atos Administrativos (Requisitos, Atributos e Extinção)",
+                    "Agentes Públicos e Responsabilidade Civil do Estado",
+                    "Improbidade Administrativa (Lei 8.429/92) e Licitações (Lei 14.133/21)"
                 ]
             },
             {
@@ -385,20 +626,8 @@ CAREER_TEMPLATES = {
                 "topics": [
                     "Inquérito Policial (Instauração, Prazos e Diligências)",
                     "Ação Penal, Provas e Cadeia de Custódia",
-                    "Prisão em Flagrante, Preventiva, Temporária e Audiência de Custódia"
-                ]
-            },
-            {
-                "name": "Informática Policial & Investigação Digital",
-                "category": "Específica",
-                "color": "#6366f1",
-                "icon": "fa-network-wired",
-                "target_hours": 50.0,
-                "weight": 2.5,
-                "topics": [
-                    "Sistemas Operacionais (Windows e Linux)",
-                    "Redes TCP/IP, Segurança da Informação e Malwares",
-                    "Computação em Nuvem e Rastreabilidade de Crimes Eletrônicos"
+                    "Prisão em Flagrante, Preventiva, Temporária e Audiência de Custódia",
+                    "Medidas Cautelares Diversas da Prisão e Juiz das Garantias"
                 ]
             },
             {
@@ -411,32 +640,62 @@ CAREER_TEMPLATES = {
                 "topics": [
                     "Lei de Drogas (11.343/06) e Estatuto do Desarmamento (10.826/03)",
                     "Abuso de Autoridade (13.869/19) e Organizações Criminosas (12.850/13)",
-                    "Crimes Hediondos, Tortura e Lei Maria da Penha"
+                    "Crimes Hediondos (8.072/90), Tortura (9.455/97) e Lei Maria da Penha (11.340/06)",
+                    "Interceptação Telefônica e Telemática (Lei 9.296/96)"
                 ]
             },
             {
-                "name": "Direito Constitucional & Administrativo",
-                "category": "Jurídica",
-                "color": "#3b82f6",
-                "icon": "fa-landmark",
-                "target_hours": 50.0,
-                "weight": 2.0,
-                "topics": [
-                    "Direitos Fundamentais (Art. 5º) e Segurança Pública (Art. 144)",
-                    "Atos Administrativos, Poder de Polícia e Improbidade"
-                ]
-            },
-            {
-                "name": "Direitos Humanos, Medicina Legal & RLM",
+                "name": "Direitos Humanos",
                 "category": "Específica",
                 "color": "#ec4899",
-                "icon": "fa-microscope",
-                "target_hours": 45.0,
+                "icon": "fa-hand-holding-heart",
+                "target_hours": 35.0,
                 "weight": 1.5,
                 "topics": [
-                    "DUDH, Pacto de San José da Costa Rica e Uso da Força",
-                    "Traumatologia, Tanatologia Forense e Locais de Crime",
-                    "Lógica Proposicional, Conjuntos e Estatuto da Polícia Civil Local"
+                    "Conceito, Evolução Histórica e Características dos Direitos Humanos",
+                    "Declaração Universal dos Direitos Humanos (DUDH)",
+                    "Pacto de San José da Costa Rica (Convenção Americana)",
+                    "Direitos Humanos na CF/88 e Uso Diferenciado da Força"
+                ]
+            },
+            {
+                "name": "Medicina Legal",
+                "category": "Específica",
+                "color": "#14b8a6",
+                "icon": "fa-microscope",
+                "target_hours": 35.0,
+                "weight": 1.5,
+                "topics": [
+                    "Introdução à Medicina Legal e Documentos Médico-Legais",
+                    "Traumatologia Forense (Instrumentos e Lesões)",
+                    "Tanatologia Forense (Sinais de Morte e Cronotanatognose)",
+                    "Asfixiologia Forense"
+                ]
+            },
+            {
+                "name": "Criminalística",
+                "category": "Específica",
+                "color": "#0ea5e9",
+                "icon": "fa-fingerprint",
+                "target_hours": 30.0,
+                "weight": 1.5,
+                "topics": [
+                    "Criminalística de Campo: Local de Crime (Isolamento e Preservação)",
+                    "Vestígios, Evidências, Indícios e Cadeia de Custódia Material",
+                    "Balística Forense e Identificação Papiloscópica"
+                ]
+            },
+            {
+                "name": "Estatuto da Polícia Civil",
+                "category": "Específica",
+                "color": "#f59e0b",
+                "icon": "fa-id-badge",
+                "target_hours": 35.0,
+                "weight": 1.5,
+                "topics": [
+                    "Lei Orgânica Nacional das Polícias Civis (Lei 14.735/2023)",
+                    "Estatuto da Polícia Civil Estadual (Provimento, Deveres e Regime Disciplinar)",
+                    "Estrutura Orgânica da Segurança Pública Estadual"
                 ]
             }
         ]
@@ -447,7 +706,7 @@ CAREER_TEMPLATES = {
         "countdown_title": "Operação Polícia Penal - Dia D",
         "subjects": [
             {
-                "name": "Lei de Execução Penal (LEP - Lei 7.210/84)",
+                "name": "Lei de Execução Penal (LEP)",
                 "category": "Específica",
                 "color": "#f59e0b",
                 "icon": "fa-lock",
@@ -458,7 +717,7 @@ CAREER_TEMPLATES = {
                     "Trabalho Interno/Externo, Deveres, Direitos e Faltas Disciplinares",
                     "Regimes de Cumprimento, Progressão, Remição e Livramento Condicional",
                     "Órgãos da Execução Penal e Estabelecimentos Penais",
-                    "Regras de Mandela e Sistema Penitenciário Federal (RDD)"
+                    "Regime Disciplinar Diferenciado (RDD) e Sistema Penitenciário"
                 ]
             },
             {
@@ -475,16 +734,95 @@ CAREER_TEMPLATES = {
                 ]
             },
             {
-                "name": "Direito Penal & Processual Penal",
+                "name": "Raciocínio Lógico",
+                "category": "Básica",
+                "color": "#eab308",
+                "icon": "fa-brain",
+                "target_hours": 35.0,
+                "weight": 1.5,
+                "topics": [
+                    "Lógica Proposicional, Conectivos e Tabelas-Verdade",
+                    "Equivalências, Negações e Conjuntos",
+                    "Porcentagem, Razão, Proporção e Probabilidade"
+                ]
+            },
+            {
+                "name": "Informática",
+                "category": "Básica",
+                "color": "#6366f1",
+                "icon": "fa-network-wired",
+                "target_hours": 30.0,
+                "weight": 1.5,
+                "topics": [
+                    "Sistema Operacional Windows e Pacote Office / LibreOffice",
+                    "Redes de Computadores, Navegadores e Correio Eletrônico",
+                    "Segurança da Informação, Malwares e Backup"
+                ]
+            },
+            {
+                "name": "Direito Constitucional",
+                "category": "Jurídica",
+                "color": "#3b82f6",
+                "icon": "fa-landmark",
+                "target_hours": 40.0,
+                "weight": 2.0,
+                "topics": [
+                    "Princípios Fundamentais e Direitos e Garantias Individuais (Art. 5º - Direitos do Preso)",
+                    "Remédios Constitucionais",
+                    "Segurança Pública e Polícia Penal na CF/88 (Art. 144, VI e § 5º-A)"
+                ]
+            },
+            {
+                "name": "Direito Administrativo",
+                "category": "Jurídica",
+                "color": "#06b6d4",
+                "icon": "fa-building-columns",
+                "target_hours": 35.0,
+                "weight": 2.0,
+                "topics": [
+                    "Princípios da Administração Pública",
+                    "Poderes Administrativos e Poder de Polícia",
+                    "Atos Administrativos, Agentes Públicos e Regime Disciplinar",
+                    "Responsabilidade Civil do Estado e Improbidade Administrativa"
+                ]
+            },
+            {
+                "name": "Direito Penal",
                 "category": "Jurídica",
                 "color": "#ef4444",
                 "icon": "fa-handcuffs",
-                "target_hours": 55.0,
+                "target_hours": 45.0,
                 "weight": 2.5,
                 "topics": [
-                    "Teoria do Crime, Penas e Medidas de Segurança",
-                    "Crimes contra a Administração Pública (Facilitação de Fuga, Prevaricação Imprópria)",
-                    "Prisões, Medidas Cautelares e Audiência de Custódia"
+                    "Teoria do Crime, Ilicitude, Culpabilidade e Penas",
+                    "Crimes contra a Pessoa e contra o Patrimônio",
+                    "Crimes contra a Administração Pública (Facilitação de Fuga, Prevaricação Imprópria, Motim de Presos)"
+                ]
+            },
+            {
+                "name": "Direito Processual Penal",
+                "category": "Jurídica",
+                "color": "#f97316",
+                "icon": "fa-scale-balanced",
+                "target_hours": 40.0,
+                "weight": 2.0,
+                "topics": [
+                    "Inquérito Policial e Ação Penal",
+                    "Provas, Busca Pessoal/Domiciliar e Cadeia de Custódia",
+                    "Prisões em Flagrante, Preventiva, Temporária e Audiência de Custódia"
+                ]
+            },
+            {
+                "name": "Legislação Penal Especial",
+                "category": "Jurídica",
+                "color": "#8b5cf6",
+                "icon": "fa-gun",
+                "target_hours": 40.0,
+                "weight": 2.0,
+                "topics": [
+                    "Lei de Drogas (11.343/06) e Estatuto do Desarmamento (10.826/03)",
+                    "Abuso de Autoridade (13.869/19) e Lei de Tortura (9.455/97)",
+                    "Crimes Hediondos (8.072/90) e Organizações Criminosas (12.850/13)"
                 ]
             },
             {
@@ -495,33 +833,9 @@ CAREER_TEMPLATES = {
                 "target_hours": 40.0,
                 "weight": 2.5,
                 "topics": [
-                    "Teoria Geral e Declaração Universal dos Direitos Humanos",
-                    "Regras Mínimas da ONU para Tratamento de Presos (Regras de Mandela)",
-                    "Prevenção à Tortura e Tratamento Degradante"
-                ]
-            },
-            {
-                "name": "Direito Constitucional & Administrativo",
-                "category": "Jurídica",
-                "color": "#3b82f6",
-                "icon": "fa-landmark",
-                "target_hours": 45.0,
-                "weight": 2.0,
-                "topics": [
-                    "Art. 5º (Direitos do Preso) e Art. 144 (Polícia Penal na CF/88)",
-                    "Poder de Polícia, Atos Administrativos e Regime Disciplinar"
-                ]
-            },
-            {
-                "name": "Informática & Raciocínio Lógico",
-                "category": "Básica",
-                "color": "#6366f1",
-                "icon": "fa-network-wired",
-                "target_hours": 35.0,
-                "weight": 1.5,
-                "topics": [
-                    "Segurança da Informação, Windows, Redes e Pacote Office",
-                    "Lógica Proposicional, Conjuntos e Porcentagem"
+                    "Teoria Geral e Declaração Universal dos Direitos Humanos (DUDH)",
+                    "Regras Mínimas da ONU para Tratamento de Presos (Regras de Mandela e Regras de Bangkok)",
+                    "Prevenção e Combate à Tortura e Tratamento Degradante"
                 ]
             }
         ]
@@ -550,6 +864,15 @@ CAREER_TEMPLATES = {
                 "topics": ["Estruturas Lógicas e Equivalências"]
             },
             {
+                "name": "Informática",
+                "category": "Básica",
+                "color": "#6366f1",
+                "icon": "fa-network-wired",
+                "target_hours": 35.0,
+                "weight": 2.0,
+                "topics": ["Sistemas Operacionais, Redes e Segurança da Informação"]
+            },
+            {
                 "name": "Direito Constitucional",
                 "category": "Jurídica",
                 "color": "#3b82f6",
@@ -557,6 +880,15 @@ CAREER_TEMPLATES = {
                 "target_hours": 45.0,
                 "weight": 2.5,
                 "topics": ["Direitos e Garantias Fundamentais (Art. 5º)"]
+            },
+            {
+                "name": "Direito Administrativo",
+                "category": "Jurídica",
+                "color": "#06b6d4",
+                "icon": "fa-building-columns",
+                "target_hours": 45.0,
+                "weight": 2.5,
+                "topics": ["Princípios, Poderes e Atos Administrativos"]
             }
         ]
     }

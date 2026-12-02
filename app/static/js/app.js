@@ -1984,6 +1984,34 @@ async function submitEditSubject() {
   }
 }
 
+async function deleteSubjectFromModal() {
+  const id = Number(document.getElementById('modal-edit-subj-id').value);
+  if (!id) return;
+  const s = state.subjects.find(x => x.id === id);
+  const name = s ? s.name : 'esta disciplina';
+  const warnHours = s && s.hours_fmt && s.hours_fmt !== '0h 00m'
+    ? `\n\nATENÇÃO: Ela possui ${s.hours_fmt} estudadas que também serão removidas.`
+    : '';
+  if (!confirm(`Deseja realmente excluir a disciplina "${name}" e seus tópicos?${warnHours}`)) return;
+
+  try {
+    const res = await fetch(`/api/subjects/${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      closeModal('modal-edit-subject');
+      tacticalSound.beep(880, 0.06);
+      showToast(`Disciplina "${name}" removida do edital.`, "success");
+      loadSubjects();
+      loadDashboard();
+    } else {
+      const err = await res.json();
+      showToast(err.detail || "Erro ao excluir disciplina.", "error");
+    }
+  } catch (e) {
+    console.error(e);
+    showToast("Erro de conexão ao excluir disciplina.", "error");
+  }
+}
+
 // ==================== IMPORTADOR DE EDITAL VERTICALIZADO (A5) ====================
 function openImportEditalModal() {
   document.getElementById('modal-edital-text').value = '';

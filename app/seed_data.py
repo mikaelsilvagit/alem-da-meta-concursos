@@ -115,7 +115,7 @@ def seed_initial_data():
                 ]
             },
             {
-                "name": "Raciocínio Lógico & Mat.",
+                "name": "Raciocínio Lógico",
                 "category": "Básica",
                 "color": "#eab308", # Amber
                 "icon": "fa-brain",
@@ -130,7 +130,7 @@ def seed_initial_data():
                 ]
             },
             {
-                "name": "Informática Policial & Investigação Digital",
+                "name": "Informática",
                 "category": "Específica",
                 "color": "#6366f1", # Indigo
                 "icon": "fa-network-wired",
@@ -147,7 +147,7 @@ def seed_initial_data():
                 ]
             },
             {
-                "name": "Noções de Direitos Humanos",
+                "name": "Direitos Humanos",
                 "category": "Específica",
                 "color": "#ec4899", # Pink
                 "icon": "fa-hand-holding-heart",
@@ -162,31 +162,62 @@ def seed_initial_data():
                 ]
             },
             {
-                "name": "Legislação do Tocantins & Estatuto da PC-TO",
+                "name": "Estatuto da PC-TO",
                 "category": "Específica",
                 "color": "#f59e0b", # Amber Gold
-                "icon": "fa-certificate",
-                "target_hours": 45.0,
+                "icon": "fa-id-badge",
+                "target_hours": 30.0,
                 "topics": [
                     "Estatuto dos Policiais Civis do Estado do Tocantins (Lei Estadual nº 1.654/2006: Provimento, Deveres e Regime Disciplinar)",
-                    "Estatuto dos Servidores Públicos Civis do Tocantins (Lei Estadual nº 1.818/2007: Direitos, Vantagens e Responsabilidades)",
-                    "Constituição do Estado do Tocantins (Disposições sobre a Segurança Pública e Polícia Civil)",
                     "Estrutura Orgânica da Secretaria de Segurança Pública do Tocantins (SSP/TO) e Delegacias Regionais",
-                    "Formação Histórica e Geográfica do Tocantins (Criação do Estado, Ciclos Econômicos, Demografia e Bacias Hidrográficas)"
+                    "Lei Orgânica Nacional das Polícias Civis (Lei nº 14.735/2023)"
                 ]
             },
             {
-                "name": "Noções de Medicina Legal & Criminalística",
+                "name": "Legislação Estadual do Tocantins",
+                "category": "Específica",
+                "color": "#d97706", # Amber Dark
+                "icon": "fa-certificate",
+                "target_hours": 25.0,
+                "topics": [
+                    "Estatuto dos Servidores Públicos Civis do Tocantins (Lei Estadual nº 1.818/2007: Direitos, Vantagens e Responsabilidades)",
+                    "Constituição do Estado do Tocantins (Disposições sobre a Administração e Segurança Pública)"
+                ]
+            },
+            {
+                "name": "História e Geografia do Tocantins",
+                "category": "Básica",
+                "color": "#14b8a6", # Teal
+                "icon": "fa-earth-americas",
+                "target_hours": 25.0,
+                "topics": [
+                    "Formação Histórica do Tocantins (Movimentos Separatistas e Criação do Estado na CF/88)",
+                    "Geografia Física do Tocantins (Relevo, Clima, Vegetação e Bacias Hidrográficas Araguaia-Tocantins)",
+                    "Aspectos Econômicos, Demográficos, Culturais e Povos Tradicionais do Tocantins"
+                ]
+            },
+            {
+                "name": "Medicina Legal",
                 "category": "Específica",
                 "color": "#14b8a6", # Teal
                 "icon": "fa-microscope",
-                "target_hours": 35.0,
+                "target_hours": 30.0,
                 "topics": [
                     "Introdução à Medicina Legal e Documentos Médico-Legais (Relatório, Laudo, Parecer e Atestado)",
                     "Traumatologia Forense (Lesões por Instrumentos Contundentes, Cortantes, Perfurantes e Perfurocontundentes)",
                     "Tanatologia Forense (Conceito de Morte, Sinais de Morte, Cronotanatognose e Fenômenos Cadavéricos)",
-                    "Asfixiologia Forense (Enforcamento, Estrangulamento, Esganadura e Afogamento)",
+                    "Asfixiologia Forense (Enforcamento, Estrangulamento, Esganadura e Afogamento)"
+                ]
+            },
+            {
+                "name": "Criminalística",
+                "category": "Específica",
+                "color": "#0ea5e9", # Sky Blue
+                "icon": "fa-fingerprint",
+                "target_hours": 25.0,
+                "topics": [
                     "Criminalística de Campo: Local de Crime (Idoneidade, Preservação, Isolamento e Vestígios Materiais)",
+                    "Cadeia de Custódia Material, Evidências e Indícios",
                     "Balística Forense e Identificação de Armas de Fogo e Munições"
                 ]
             }

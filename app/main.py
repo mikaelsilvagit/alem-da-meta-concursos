@@ -24,6 +24,7 @@ from app.auth import (
     clear_login_failures, check_register_rate_limit
 )
 from app.career_templates import CAREER_TEMPLATES, DEFAULT_PLATFORMS
+from app.subject_normalizer import ungroup_all_users_subjects, ungroup_user_subjects, norm_key as norm_subj_key, canonical_alias_name
 
 # Allow importing root backup_manager for automatic startup backup (B1)
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -78,7 +79,11 @@ def on_startup():
         print("✓ Carga inicial concluída com sucesso.")
     else:
         print("🛡️ Além da Meta Concursos v3.0 - Multi-Usuário ativo (WAL + índices + dados preservados).")
-    # Garantir que sempre exista ao menos 1 administrador (primeiro usuário cadastrado ou ADMIN_USERNAME)
+    if auto_backup_db:
+        bkp = auto_backup_db(max_keep=10)
+        if bkp:
+            print(f"💾 Backup automático criado: {os.path.basename(bkp)} (mantendo os 10 últimos).")
+    # Garantir que sempre exista ao menos 1 administrador e desagrupar disciplinas legadas sem perda de dados
     with get_db() as conn:
         cur = conn.cursor()
         admin_uname = os.environ.get("ADMIN_USERNAME", "").strip().lower()
@@ -87,10 +92,9 @@ def on_startup():
         cur.execute("SELECT COUNT(*) as cnt FROM users WHERE is_admin = 1")
         if cur.fetchone()["cnt"] == 0:
             cur.execute("UPDATE users SET is_admin = 1 WHERE id = (SELECT id FROM users ORDER BY id ASC LIMIT 1)")
-    if auto_backup_db:
-        bkp = auto_backup_db(max_keep=10)
-        if bkp:
-            print(f"💾 Backup automático criado: {os.path.basename(bkp)} (mantendo os 10 últimos).")
+        ungrouped_cnt = ungroup_all_users_subjects(cur)
+        if ungrouped_cnt > 0:
+            print(f"📚 Desagrupamento automático concluído: {ungrouped_cnt} disciplina(s) separada(s)/padronizada(s) individualmente.")
 
 def format_seconds_hm(total_seconds: int) -> str:
     sec = max(0, int(total_seconds or 0))
@@ -198,12 +202,17 @@ def _populate_user_career(cursor, user_id: int, career_key: str, target_role: st
     tpl = CAREER_TEMPLATES.get(career_key.upper(), CAREER_TEMPLATES["CUSTOM"])
     final_role = (target_role or "").strip() or tpl["default_role"]
 
+    ungroup_user_subjects(cursor, user_id)
     cursor.execute("SELECT id, name FROM subjects WHERE user_id = ?", (user_id,))
-    existing_map = {r["name"].strip().lower(): r["id"] for r in cursor.fetchall()}
+    existing_rows = cursor.fetchall()
+    existing_map = {norm_subj_key(canonical_alias_name(r["name"])): r["id"] for r in existing_rows}
+    has_pcto_statute = norm_subj_key("Estatuto da PC-TO") in existing_map
     kept_ids = set()
 
     for s in tpl["subjects"]:
-        key = s["name"].strip().lower()
+        key = norm_subj_key(canonical_alias_name(s["name"]))
+        if key == norm_subj_key("Estatuto da Polícia Civil") and has_pcto_statute:
+            key = norm_subj_key("Estatuto da PC-TO")
         if key in existing_map:
             subj_id = existing_map[key]
             cursor.execute("UPDATE subjects SET weight = ?, target_hours = ? WHERE id = ?", (s["weight"], s["target_hours"], subj_id))
@@ -213,13 +222,15 @@ def _populate_user_career(cursor, user_id: int, career_key: str, target_role: st
             VALUES (?, ?, ?, ?, ?, ?, ?)
             """, (user_id, s["name"], s["category"], s["color"], s["icon"], s["target_hours"], s["weight"]))
             subj_id = cursor.lastrowid
+            existing_map[key] = subj_id
         kept_ids.add(subj_id)
 
         cursor.execute("SELECT name FROM topics WHERE subject_id = ?", (subj_id,))
-        existing_topics = {r["name"].strip().lower() for r in cursor.fetchall()}
+        existing_topics = {norm_subj_key(r["name"]) for r in cursor.fetchall()}
         for t_name in s["topics"]:
-            if t_name.strip().lower() not in existing_topics:
+            if norm_subj_key(t_name) not in existing_topics:
                 cursor.execute("INSERT INTO topics (subject_id, name) VALUES (?, ?)", (subj_id, t_name))
+                existing_topics.add(norm_subj_key(t_name))
 
     if mode == "replace_unused" and kept_ids:
         cursor.execute("""
@@ -2442,7 +2453,8 @@ def import_backup(payload: BackupImport, request: Request):
                     vals = [uid] + [r.get(c) for c in cols]
                     cursor.execute(f"INSERT INTO {flat_tbl} ({cn}) VALUES ({ph})", vals)
 
-        return {"success": True, "message": "Backup da sua conta restaurado com sucesso!"}
+        ungroup_user_subjects(cursor, uid)
+        return {"success": True, "message": "Backup da sua conta restaurado e matérias organizadas individualmente!"}
 
 # ==================== NETWORK & LAN ACCESS INFO ====================
 def get_system_lan_ip():
