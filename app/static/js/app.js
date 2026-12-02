@@ -290,6 +290,7 @@ async function checkAuthAndBoot() {
       loadDashboard();
       loadSubjects();
       loadPlatforms();
+      checkAndShowPatchNotes();
     } else {
       showAuthOverlay('login');
     }
@@ -373,6 +374,7 @@ async function submitLogin() {
     loadDashboard();
     loadSubjects();
     loadPlatforms();
+    checkAndShowPatchNotes();
   } catch (e) {
     console.error(e);
     showToast('Erro de conexão ao tentar entrar.', 'error');
@@ -419,10 +421,53 @@ async function submitRegister() {
     loadDashboard();
     loadSubjects();
     loadPlatforms();
+    checkAndShowPatchNotes();
   } catch (e) {
     console.error(e);
     showToast('Erro de conexão ao criar conta.', 'error');
   }
+}
+
+const PATCH_NOTES_VERSION = '3.2';
+
+function _patchLocalKey() {
+  const uid = (state.currentUser && (state.currentUser.id || state.currentUser.username)) || 'anon';
+  return `adm_patch_seen_${uid}_v${PATCH_NOTES_VERSION}`;
+}
+
+async function checkAndShowPatchNotes() {
+  try {
+    if (localStorage.getItem(_patchLocalKey()) === '1') return;
+  } catch (_) {}
+
+  try {
+    const res = await fetch('/api/patch-notes/status');
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.seen) {
+      try { localStorage.setItem(_patchLocalKey(), '1'); } catch (_) {}
+      return;
+    }
+    openPatchNotesModal();
+  } catch (e) {
+    console.error('Erro ao checar notas de atualização:', e);
+  }
+}
+
+function openPatchNotesModal() {
+  const modal = document.getElementById('modal-patch-notes');
+  if (!modal) return;
+  tacticalSound.beep(1150, 0.05);
+  modal.classList.remove('hidden');
+}
+
+async function dismissPatchNotesModal() {
+  const modal = document.getElementById('modal-patch-notes');
+  if (modal) modal.classList.add('hidden');
+  try { localStorage.setItem(_patchLocalKey(), '1'); } catch (_) {}
+  try {
+    await fetch('/api/patch-notes/ack', { method: 'POST' });
+  } catch (_) {}
 }
 
 async function logoutUser() {
@@ -4142,6 +4187,10 @@ function copyLanUrl() {
 // Close any open modal on escape key or clicking backdrop
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    const patchModal = document.getElementById('modal-patch-notes');
+    if (patchModal && !patchModal.classList.contains('hidden')) {
+      dismissPatchNotesModal();
+    }
     document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.add('hidden'));
   }
 });

@@ -378,6 +378,37 @@ def auth_change_password(data: PasswordChangeRequest, request: Request):
     return {"message": "Senha alterada com sucesso!"}
 
 
+CURRENT_PATCH_VERSION = "3.2"
+
+
+@app.get("/api/patch-notes/status")
+def get_patch_notes_status(request: Request):
+    user = require_user(request)
+    with get_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute("SELECT last_seen_patch FROM user_profile WHERE user_id = ?", (user["id"],))
+        row = cursor.fetchone()
+        seen = bool(row and (row["last_seen_patch"] or "") == CURRENT_PATCH_VERSION)
+        return {"version": CURRENT_PATCH_VERSION, "seen": seen}
+
+
+@app.post("/api/patch-notes/ack")
+def ack_patch_notes(request: Request):
+    user = require_user(request)
+    with get_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE user_profile SET last_seen_patch = ? WHERE user_id = ?",
+            (CURRENT_PATCH_VERSION, user["id"]),
+        )
+        if cursor.rowcount == 0:
+            cursor.execute(
+                "INSERT INTO user_profile (user_id, name, last_seen_patch) VALUES (?, ?, ?)",
+                (user["id"], user.get("display_name") or user["username"], CURRENT_PATCH_VERSION),
+            )
+    return {"success": True, "version": CURRENT_PATCH_VERSION}
+
+
 @app.post("/api/career/apply-template")
 def apply_career_template(data: ApplyCareerTemplateRequest, request: Request):
     user = require_user(request)

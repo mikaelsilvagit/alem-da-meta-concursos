@@ -151,7 +151,7 @@
         <div>
           <div class="flex items-center space-x-2">
             <span class="font-tactical font-black text-base tracking-wider text-white">ALÉM DA META <span class="text-amber-400">CONCURSOS</span></span>
-            <span class="tactical-pill bg-[#131a26] text-amber-400 border border-[#232f46] text-[8px] font-bold">v3.0</span>
+            <span onclick="event.stopPropagation(); openPatchNotesModal()" title="Ver notas da atualização v3.2" class="tactical-pill bg-[#131a26] hover:bg-amber-500/20 text-amber-400 border border-[#232f46] text-[8px] font-bold cursor-pointer transition">v3.2</span>
           </div>
           <div class="text-[9px] font-mono-tactical text-slate-400 tracking-wider" id="header-brand-sub">CENTRO DE OPERAÇÕES MULTI-CARREIRA</div>
         </div>
@@ -2665,10 +2665,76 @@
     </div>
   </div>
 
+  <!-- MODAL: PATCH DE ATUALIZAÇÃO INFORMATIVO (EXIBIÇÃO ÚNICA v3.2) -->
+  <div id="modal-patch-notes" onclick="if (event.target.id === 'modal-patch-notes') dismissPatchNotesModal()" class="modal-backdrop fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="tactical-card max-w-lg w-full bg-[#0c1017] border border-amber-500/40 rounded-xl p-5 sm:p-6 shadow-2xl shadow-black/95">
+      <div class="flex items-start justify-between pb-3.5 mb-4 border-b border-[#182030]">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shadow">
+            <i class="fa-solid fa-bolt text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="tactical-pill bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-bold">PATCH v3.2</span>
+              <span class="text-[10px] font-mono-tactical text-emerald-400">NOVIDADE NO SISTEMA</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-black font-tactical text-white tracking-wider mt-0.5">BOLETIM DE ATUALIZAÇÃO OPERACIONAL</h3>
+          </div>
+        </div>
+        <button onclick="dismissPatchNotesModal()" class="text-slate-500 hover:text-white p-1 transition" title="Fechar aviso">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed mb-3.5">
+        Aplicamos melhorias importantes na organização das matérias e na interface do <strong class="text-white">Além da Meta Concursos</strong>:
+      </p>
+
+      <div class="space-y-2.5 text-xs">
+        <div class="p-3 rounded-lg bg-[#07090e] border border-[#182030] flex items-start space-x-3">
+          <i class="fa-solid fa-layer-group text-amber-400 mt-0.5 text-sm"></i>
+          <div>
+            <div class="font-tactical font-bold text-slate-100">Disciplinas 100% Individuais (Desagrupadas)</div>
+            <p class="text-slate-400 text-[11px] leading-relaxed mt-0.5">
+              Matérias que antes ficavam agrupadas (como <em>Direito Constitucional &amp; Administrativo</em>, <em>Direitos Humanos, Medicina Legal &amp; RLM</em>, entre outras) foram separadas individualmente para você controlar o cronômetro, o peso no edital e as metas de cada disciplina com precisão.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-[#07090e] border border-[#182030] flex items-start space-x-3">
+          <i class="fa-solid fa-shield-heart text-emerald-400 mt-0.5 text-sm"></i>
+          <div>
+            <div class="font-tactical font-bold text-slate-100">Histórico e Progresso 100% Preservados</div>
+            <p class="text-slate-400 text-[11px] leading-relaxed mt-0.5">
+              Todas as suas horas já estudadas, tópicos concluídos, revisões espaçadas e registros do caderno de erros foram migrados automaticamente para as respectivas disciplinas individuais sem perder nada.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-[#07090e] border border-[#182030] flex items-start space-x-3">
+          <i class="fa-solid fa-sliders text-blue-400 mt-0.5 text-sm"></i>
+          <div>
+            <div class="font-tactical font-bold text-slate-100">Exclusão Manual de Disciplinas &amp; Novo Ícone</div>
+            <p class="text-slate-400 text-[11px] leading-relaxed mt-0.5">
+              Adicionamos o botão de excluir disciplinas diretamente nos ajustes de cada matéria no Dossiê, além do novo ícone oficial do site na aba do navegador.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3.5 border-t border-[#182030] flex flex-col sm:flex-row items-center justify-between gap-2.5">
+        <span class="text-[10px] font-mono-tactical text-slate-500">Este aviso aparece automaticamente apenas 1 vez.</span>
+        <button type="button" onclick="dismissPatchNotesModal()" class="w-full sm:w-auto px-5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg text-xs font-tactical font-black tracking-wider shadow transition">
+          <i class="fa-solid fa-check mr-1.5"></i>CIENTE — BONS ESTUDOS!
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Tactical Toast Container (C3) -->
   <div id="toast-container"></div>
 
   <!-- Application Logic -->
-  <script src="/static/js/app.js?v=3.7"></script>
+  <script src="/static/js/app.js?v=3.8"></script>
 </body>
 </html>

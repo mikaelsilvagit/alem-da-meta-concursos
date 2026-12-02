@@ -318,6 +318,7 @@ def init_db():
             "ALTER TABLE law_reading_logs ADD COLUMN user_id INTEGER DEFAULT 1",
             "ALTER TABLE error_notebook ADD COLUMN user_id INTEGER DEFAULT 1",
             "ALTER TABLE discursive_essays ADD COLUMN user_id INTEGER DEFAULT 1",
+            "ALTER TABLE user_profile ADD COLUMN last_seen_patch TEXT DEFAULT ''",
         ):
             try:
                 cursor.execute(ddl)
