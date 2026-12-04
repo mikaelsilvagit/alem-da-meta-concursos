@@ -840,6 +840,207 @@ CAREER_TEMPLATES = {
             }
         ]
     },
+    "PERITO": {
+        "label": "Perito Criminal (Polícia Científica / PF)",
+        "default_role": "Perito Criminal - Polícia Científica",
+        "countdown_title": "Operação Perito Criminal - Dia D",
+        "subjects": [
+            {
+                "name": "Criminalística",
+                "category": "Específica",
+                "color": "#0ea5e9",
+                "icon": "fa-fingerprint",
+                "target_hours": 70.0,
+                "weight": 3.5,
+                "topics": [
+                    "Conceito, Histórico, Princípios da Criminalística (Locard, Observação, Descrição)",
+                    "Local de Crime: Classificação, Isolamento, Preservação e Levantamento Pericial",
+                    "Vestígios, Evidências, Indícios e Cadeia de Custódia (Arts. 158-A a 158-F do CPP)",
+                    "Balística Forense: Armas, Munições, Resíduos de Disparo e Exames de Confronto",
+                    "Documentoscopia, Grafoscopia e Papiloscopia Forense",
+                    "Perícia em Locais de Acidente de Trânsito e Crimes contra o Patrimônio"
+                ]
+            },
+            {
+                "name": "Medicina Legal",
+                "category": "Específica",
+                "color": "#14b8a6",
+                "icon": "fa-microscope",
+                "target_hours": 60.0,
+                "weight": 3.0,
+                "topics": [
+                    "Perícias e Documentos Médico-Legais (Laudo, Parecer, Atestado e Auto)",
+                    "Traumatologia Forense: Energias Mecânicas, Físicas, Químicas e Instrumentos",
+                    "Tanatologia Forense: Sinais de Morte, Fenômenos Cadavéricos e Cronotanatognose",
+                    "Asfixiologia Forense (Enforcamento, Estrangulamento, Esganadura, Afogamento)",
+                    "Sexologia Forense e Antropologia Médico-Legal (Identificação Humana)"
+                ]
+            },
+            {
+                "name": "Biologia Forense e Genética",
+                "category": "Específica",
+                "color": "#22c55e",
+                "icon": "fa-dna",
+                "target_hours": 50.0,
+                "weight": 2.5,
+                "topics": [
+                    "Biologia Celular, Molecular e Estrutura dos Ácidos Nucleicos (DNA/RNA)",
+                    "Genética Forense: Extração de DNA, PCR, Marcadores STR e Banco de Perfis Genéticos",
+                    "Análise de Manchas Biológicas (Sangue, Sêmen, Saliva e Pelos)",
+                    "Entomologia Forense (Estimativa do Intervalo Pós-Morte) e Botânica Forense"
+                ]
+            },
+            {
+                "name": "Química Forense e Toxicologia",
+                "category": "Específica",
+                "color": "#a855f7",
+                "icon": "fa-flask-vial",
+                "target_hours": 50.0,
+                "weight": 2.5,
+                "topics": [
+                    "Química Analítica e Instrumental (Cromatografia GC/HPLC e Espectrofotometria)",
+                    "Toxicologia Forense: Álcool, Drogas de Abuso, Venenos e Metais Pesados",
+                    "Análise Química de Resíduos de Disparo de Arma de Fogo (GSR) e Explosivos",
+                    "Identificação de Substâncias Entorpecentes e Testes Presuntivos/Definitivos"
+                ]
+            },
+            {
+                "name": "Física Forense",
+                "category": "Específica",
+                "color": "#f43f5e",
+                "icon": "fa-atom",
+                "target_hours": 40.0,
+                "weight": 2.0,
+                "topics": [
+                    "Cinemática, Dinâmica, Conservação de Energia e Quantidade de Movimento",
+                    "Física Aplicada a Acidentes de Trânsito (Frenagem, Colisões e Velocidade)",
+                    "Balística Física (Trajetória, Energia Cinética e Poder de Parada)",
+                    "Óptica, Acústica Forense e Termodinâmica Aplicada a Incêndios"
+                ]
+            },
+            {
+                "name": "Língua Portuguesa",
+                "category": "Básica",
+                "color": "#10b981",
+                "icon": "fa-book-bookmark",
+                "target_hours": 50.0,
+                "weight": 2.5,
+                "topics": [
+                    "Compreensão e Interpretação de Textos",
+                    "Morfossintaxe, Concordância, Regência e Crase",
+                    "Pontuação, Coesão, Coerência e Reescrita de Frases",
+                    "Redação Oficial e Técnica"
+                ]
+            },
+            {
+                "name": "Raciocínio Lógico",
+                "category": "Básica",
+                "color": "#eab308",
+                "icon": "fa-brain",
+                "target_hours": 35.0,
+                "weight": 2.0,
+                "topics": [
+                    "Lógica Proposicional, Conectivos, Tabelas-Verdade e Equivalências",
+                    "Diagramas Lógicos, Conjuntos e Lógica de Argumentação",
+                    "Análise Combinatória, Probabilidade e Noções de Estatística"
+                ]
+            },
+            {
+                "name": "Informática",
+                "category": "Básica",
+                "color": "#6366f1",
+                "icon": "fa-network-wired",
+                "target_hours": 40.0,
+                "weight": 2.0,
+                "topics": [
+                    "Sistemas Operacionais (Windows e Linux) e Sistemas de Arquivos",
+                    "Redes de Computadores, Protocolos TCP/IP, Internet e Navegadores",
+                    "Segurança da Informação, Criptografia, Malwares e Computação em Nuvem",
+                    "Noções de Computação Forense e Preservação de Vestígios Digitais"
+                ]
+            },
+            {
+                "name": "Direito Penal",
+                "category": "Jurídica",
+                "color": "#ef4444",
+                "icon": "fa-handcuffs",
+                "target_hours": 40.0,
+                "weight": 2.0,
+                "topics": [
+                    "Aplicação da Lei Penal e Teoria Geral do Crime",
+                    "Ilicitude, Culpabilidade e Concurso de Pessoas",
+                    "Crimes contra a Pessoa (Homicídio, Lesões Corporais) e contra o Patrimônio",
+                    "Crimes contra a Administração Pública e Falsidade Documental"
+                ]
+            },
+            {
+                "name": "Direito Processual Penal",
+                "category": "Jurídica",
+                "color": "#f97316",
+                "icon": "fa-scale-balanced",
+                "target_hours": 50.0,
+                "weight": 2.5,
+                "topics": [
+                    "Inquérito Policial e Meios de Prova no Processo Penal",
+                    "Exame de Corpo de Delito e Perícias em Geral (Arts. 158 a 184 do CPP)",
+                    "Cadeia de Custódia da Prova Material (Arts. 158-A a 158-F do CPP)",
+                    "Busca e Apreensão e Quebra de Sigilo de Dados"
+                ]
+            },
+            {
+                "name": "Direito Constitucional",
+                "category": "Jurídica",
+                "color": "#3b82f6",
+                "icon": "fa-landmark",
+                "target_hours": 35.0,
+                "weight": 2.0,
+                "topics": [
+                    "Princípios Fundamentais da CF/88",
+                    "Direitos e Garantias Fundamentais (Art. 5º - Inviolabilidade e Provas Ilícitas)",
+                    "Segurança Pública na Constituição (Art. 144)"
+                ]
+            },
+            {
+                "name": "Direito Administrativo",
+                "category": "Jurídica",
+                "color": "#06b6d4",
+                "icon": "fa-building-columns",
+                "target_hours": 30.0,
+                "weight": 1.5,
+                "topics": [
+                    "Princípios da Administração Pública (LIMPE)",
+                    "Poderes Administrativos e Atos Administrativos",
+                    "Agentes Públicos, Responsabilidade Civil do Estado e Improbidade Administrativa"
+                ]
+            },
+            {
+                "name": "Legislação Penal Especial",
+                "category": "Jurídica",
+                "color": "#8b5cf6",
+                "icon": "fa-gun",
+                "target_hours": 35.0,
+                "weight": 2.0,
+                "topics": [
+                    "Lei de Drogas (Lei 11.343/06) e Laudo de Constatação",
+                    "Estatuto do Desarmamento (Lei 10.826/03)",
+                    "Crimes Ambientais (Lei 9.605/98) e Abuso de Autoridade (Lei 13.869/19)"
+                ]
+            },
+            {
+                "name": "Legislação da Perícia Criminal",
+                "category": "Específica",
+                "color": "#d97706",
+                "icon": "fa-id-badge",
+                "target_hours": 35.0,
+                "weight": 2.0,
+                "topics": [
+                    "Lei 12.030/2009 (Perícias Oficiais de Natureza Criminal e Autonomia Técnica)",
+                    "Identificação Criminal (Lei 12.037/2009) e Perfil Genético",
+                    "Estrutura da Polícia Científica / Instituto de Criminalística e Estatuto Estadual"
+                ]
+            }
+        ]
+    },
     "CUSTOM": {
         "label": "Personalizada / Outro Concurso",
         "default_role": "Concurso Público - Alvo Personalizado",

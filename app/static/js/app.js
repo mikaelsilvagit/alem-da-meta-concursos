@@ -342,6 +342,7 @@ function onCareerSelectChange() {
     PF: 'Polícia Federal - Agente',
     PC: 'Polícia Civil - Agente / Investigador',
     PP: 'Polícia Penal - Policial Penal',
+    PERITO: 'Perito Criminal - Polícia Científica',
     CUSTOM: 'Concurso Público - Alvo Personalizado'
   };
   if (!targetInput.value.trim() || Object.values(defaults).includes(targetInput.value.trim())) {
@@ -428,7 +429,7 @@ async function submitRegister() {
   }
 }
 
-const PATCH_NOTES_VERSION = '3.2';
+const PATCH_NOTES_VERSION = '3.3';
 
 function _patchLocalKey() {
   const uid = (state.currentUser && (state.currentUser.id || state.currentUser.username)) || 'anon';
@@ -510,11 +511,13 @@ async function submitChangePassword() {
 async function applyCareerTemplate() {
   const career_key = document.getElementById('modal-profile-career').value;
   const target_role = document.getElementById('modal-profile-target').value.trim();
+  const exclusiveEl = document.getElementById('modal-profile-career-exclusive');
+  const mode = (exclusiveEl && exclusiveEl.checked) ? 'replace_unused' : 'merge';
   try {
     const res = await fetch('/api/career/apply-template', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ career_key, target_role, mode: 'merge' })
+      body: JSON.stringify({ career_key, target_role, mode })
     });
     const data = await res.json();
     if (res.ok) {

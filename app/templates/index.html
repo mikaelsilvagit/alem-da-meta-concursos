@@ -115,6 +115,7 @@
             <option value="PF">Polícia Federal (PF - Agente / Escrivão)</option>
             <option value="PC">Polícia Civil (Agente / Investigador / Escrivão)</option>
             <option value="PP">Polícia Penal (Estadual / SENAPPEN)</option>
+            <option value="PERITO">Perito Criminal (Polícia Científica / PF)</option>
             <option value="CUSTOM">Personalizada / Outro Concurso</option>
           </select>
         </div>
@@ -151,7 +152,7 @@
         <div>
           <div class="flex items-center space-x-2">
             <span class="font-tactical font-black text-base tracking-wider text-white">ALÉM DA META <span class="text-amber-400">CONCURSOS</span></span>
-            <span onclick="event.stopPropagation(); openPatchNotesModal()" title="Ver notas da atualização v3.2" class="tactical-pill bg-[#131a26] hover:bg-amber-500/20 text-amber-400 border border-[#232f46] text-[8px] font-bold cursor-pointer transition">v3.2</span>
+            <span onclick="event.stopPropagation(); openPatchNotesModal()" title="Ver notas da atualização v3.3" class="tactical-pill bg-[#131a26] hover:bg-amber-500/20 text-amber-400 border border-[#232f46] text-[8px] font-bold cursor-pointer transition">v3.3</span>
           </div>
           <div class="text-[9px] font-mono-tactical text-slate-400 tracking-wider" id="header-brand-sub">CENTRO DE OPERAÇÕES MULTI-CARREIRA</div>
         </div>
@@ -1820,11 +1821,17 @@
               <option value="PF">Polícia Federal (PF)</option>
               <option value="PC">Polícia Civil (PC)</option>
               <option value="PP">Polícia Penal (PP)</option>
+              <option value="PERITO">Perito Criminal (Polícia Científica / PF)</option>
               <option value="CUSTOM">Personalizada</option>
             </select>
             <button type="button" onclick="applyCareerTemplate()" class="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 rounded text-[11px] font-tactical font-bold">APLICAR</button>
           </div>
-          <p class="text-[10px] text-slate-500">Preserva suas horas já estudadas e adiciona as matérias da trilha escolhida.</p>
+          <label class="flex items-start space-x-2 cursor-pointer pt-0.5">
+            <input type="checkbox" id="modal-profile-career-exclusive" checked class="mt-0.5 rounded bg-[#07090e] border-[#182030] text-amber-400 focus:ring-0">
+            <span class="text-[10px] text-slate-400 leading-snug">
+              <strong class="text-slate-200">Focar exclusivamente neste cargo</strong> (remove matérias de outros cargos que ainda não têm horas estudadas; seu histórico já estudado é sempre preservado).
+            </span>
+          </label>
         </div>
 
         <div class="pt-2 border-t border-[#182030] space-y-2">
@@ -2665,7 +2672,7 @@
     </div>
   </div>
 
-  <!-- MODAL: PATCH DE ATUALIZAÇÃO INFORMATIVO (EXIBIÇÃO ÚNICA v3.2) -->
+  <!-- MODAL: PATCH DE ATUALIZAÇÃO INFORMATIVO (EXIBIÇÃO ÚNICA v3.3) -->
   <div id="modal-patch-notes" onclick="if (event.target.id === 'modal-patch-notes') dismissPatchNotesModal()" class="modal-backdrop fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div class="tactical-card max-w-lg w-full bg-[#0c1017] border border-amber-500/40 rounded-xl p-5 sm:p-6 shadow-2xl shadow-black/95">
       <div class="flex items-start justify-between pb-3.5 mb-4 border-b border-[#182030]">
@@ -2675,8 +2682,8 @@
           </div>
           <div>
             <div class="flex items-center space-x-2">
-              <span class="tactical-pill bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-bold">PATCH v3.2</span>
-              <span class="text-[10px] font-mono-tactical text-emerald-400">NOVIDADE NO SISTEMA</span>
+              <span class="tactical-pill bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-bold">PATCH v3.3</span>
+              <span class="text-[10px] font-mono-tactical text-emerald-400">NOVO CARGO DISPONÍVEL</span>
             </div>
             <h3 class="text-sm sm:text-base font-black font-tactical text-white tracking-wider mt-0.5">BOLETIM DE ATUALIZAÇÃO OPERACIONAL</h3>
           </div>
@@ -2687,36 +2694,26 @@
       </div>
 
       <p class="text-xs text-slate-300 leading-relaxed mb-3.5">
-        Aplicamos melhorias importantes na organização das matérias e na interface do <strong class="text-white">Além da Meta Concursos</strong>:
+        Lançamos uma nova trilha completa e melhorias na seleção de cargos do <strong class="text-white">Além da Meta Concursos</strong>:
       </p>
 
       <div class="space-y-2.5 text-xs">
         <div class="p-3 rounded-lg bg-[#07090e] border border-[#182030] flex items-start space-x-3">
-          <i class="fa-solid fa-layer-group text-amber-400 mt-0.5 text-sm"></i>
+          <i class="fa-solid fa-fingerprint text-sky-400 mt-0.5 text-sm"></i>
           <div>
-            <div class="font-tactical font-bold text-slate-100">Disciplinas 100% Individuais (Desagrupadas)</div>
+            <div class="font-tactical font-bold text-slate-100">Novo Cargo: Perito Criminal (Polícia Científica / PF)</div>
             <p class="text-slate-400 text-[11px] leading-relaxed mt-0.5">
-              Matérias que antes ficavam agrupadas (como <em>Direito Constitucional &amp; Administrativo</em>, <em>Direitos Humanos, Medicina Legal &amp; RLM</em>, entre outras) foram separadas individualmente para você controlar o cronômetro, o peso no edital e as metas de cada disciplina com precisão.
+              Agora você pode escolher <strong class="text-slate-200">Perito Criminal</strong> tanto ao criar sua conta quanto no menu de Perfil, com trilha completa e individualizada: <em>Criminalística</em>, <em>Medicina Legal</em>, <em>Biologia Forense e Genética</em>, <em>Química Forense e Toxicologia</em>, <em>Física Forense</em>, <em>Legislação da Perícia Criminal</em>, além das básicas e jurídicas.
             </p>
           </div>
         </div>
 
         <div class="p-3 rounded-lg bg-[#07090e] border border-[#182030] flex items-start space-x-3">
-          <i class="fa-solid fa-shield-heart text-emerald-400 mt-0.5 text-sm"></i>
+          <i class="fa-solid fa-bullseye text-amber-400 mt-0.5 text-sm"></i>
           <div>
-            <div class="font-tactical font-bold text-slate-100">Histórico e Progresso 100% Preservados</div>
+            <div class="font-tactical font-bold text-slate-100">Modo Foco Exclusivo no Cargo</div>
             <p class="text-slate-400 text-[11px] leading-relaxed mt-0.5">
-              Todas as suas horas já estudadas, tópicos concluídos, revisões espaçadas e registros do caderno de erros foram migrados automaticamente para as respectivas disciplinas individuais sem perder nada.
-            </p>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-lg bg-[#07090e] border border-[#182030] flex items-start space-x-3">
-          <i class="fa-solid fa-sliders text-blue-400 mt-0.5 text-sm"></i>
-          <div>
-            <div class="font-tactical font-bold text-slate-100">Exclusão Manual de Disciplinas &amp; Novo Ícone</div>
-            <p class="text-slate-400 text-[11px] leading-relaxed mt-0.5">
-              Adicionamos o botão de excluir disciplinas diretamente nos ajustes de cada matéria no Dossiê, além do novo ícone oficial do site na aba do navegador.
+              Ao trocar de trilha no Perfil, você pode ativar a opção <strong class="text-slate-200">Focar exclusivamente neste cargo</strong> para limpar matérias não estudadas de outros cargos e manter apenas as disciplinas do seu objetivo atual (suas horas já estudadas são sempre preservadas).
             </p>
           </div>
         </div>

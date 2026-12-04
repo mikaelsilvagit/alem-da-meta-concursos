@@ -378,7 +378,7 @@ def auth_change_password(data: PasswordChangeRequest, request: Request):
     return {"message": "Senha alterada com sucesso!"}
 
 
-CURRENT_PATCH_VERSION = "3.2"
+CURRENT_PATCH_VERSION = "3.3"
 
 
 @app.get("/api/patch-notes/status")
